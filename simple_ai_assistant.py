@@ -4,20 +4,19 @@ from tools import TOOLS, run_tool
 import os
 from Utilities.utility import log
 from types import SimpleNamespace
+
 load_dotenv()
 
-client = OpenAI(
-    base_url=os.getenv("BASE_URL"),
-    api_key=os.getenv("API_KEY")
-)
+client = OpenAI(base_url=os.getenv("BASE_URL"), api_key=os.getenv("API_KEY"))
 
 messages = []
 
 MAX_STEPS = 5
 
-messages.append({
-    "role": "system",
-    "content": """
+messages.append(
+    {
+        "role": "system",
+        "content": """
     You are a helpful, intelligent AI assistant.
 
     Rules:
@@ -42,8 +41,10 @@ messages.append({
     11. Always answer the CURRENT question directly.
     12. Do not repeat previous answers unless explicitly asked.
     13. Be friendly, humble and concise.
-    """
-})
+    """,
+    }
+)
+
 
 def stream_chat(history):
     stream = client.chat.completions.create(
@@ -73,15 +74,11 @@ def stream_chat(history):
                 print(delta.content, end="", flush=True)
                 full_response += delta.content
 
-            for tc in (delta.tool_calls or []):
+            for tc in delta.tool_calls or []:
                 obj = calls.setdefault(
                     tc.index,
                     SimpleNamespace(
-                        id=None,
-                        function=SimpleNamespace(
-                            name="",
-                            arguments=""
-                        )
+                        id=None, function=SimpleNamespace(name="", arguments="")
                     ),
                 )
 
@@ -107,65 +104,52 @@ def stream_chat(history):
         calls_list.append(calls[key])
 
     return full_response, calls_list
- 
+
 
 def build_tool_calls_payload(tool_calls):
     """
-    Converts our collected tool calls into dictionary format that API expects inside an assistant message. 
+    Converts our collected tool calls into dictionary format that API expects inside an assistant message.
     """
     payload = []
     for tool_call in tool_calls:
         tool_call_dict = {
-            "id":tool_call.id,
-            "type":"function",
-            "function":{
-                "name":tool_call.function.name,
-                "arguments":tool_call.function.arguments
+            "id": tool_call.id,
+            "type": "function",
+            "function": {
+                "name": tool_call.function.name,
+                "arguments": tool_call.function.arguments,
             },
         }
         payload.append(tool_call_dict)
     return payload
+
 
 while True:
 
     user_input = input("\nYou: ")
     if user_input.lower() in ["exit", "quit", "bye", "goodbye"]:
         break
-    messages.append(
-        {
-            "role":"user",
-            "content":user_input
-        }
-    )
-    
+    messages.append({"role": "user", "content": user_input})
+
     for step in range(MAX_STEPS):
         full_response, tool_calls = stream_chat(messages)
         if not tool_calls:
             break
         log(f"Step {step+1}: model requested {len(tool_calls)} tool call(s)")
-        messages.append({
-            "role":"assistant",
-            "content":full_response,
-            "tool_calls":build_tool_calls_payload(tool_calls)
-        })  
+        messages.append(
+            {
+                "role": "assistant",
+                "content": full_response,
+                "tool_calls": build_tool_calls_payload(tool_calls),
+            }
+        )
         for tool_call in tool_calls:
             result = run_tool(tool_call)
-            messages.append({
-                "role":"tool",
-                "tool_call_id":tool_call.id,
-                "content":str(result)
-            })         
+            messages.append(
+                {"role": "tool", "tool_call_id": tool_call.id, "content": str(result)}
+            )
     else:
         fallback = "Sorry I could not finish this within the step limit"
-        messages.append(
-                    {
-                        "role":"assistant",
-                        "content":fallback
-                    }
-                )
-        print("Assistant"+ fallback)
+        messages.append({"role": "assistant", "content": fallback})
+        print("Assistant" + fallback)
         continue
-    
-
-
-
