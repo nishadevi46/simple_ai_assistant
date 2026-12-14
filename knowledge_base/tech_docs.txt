@@ -1,0 +1,37 @@
+NORTHWIND LABS - ORDER SERVICE TECHNICAL DOCUMENTATION (Demo Document)
+
+1. Overview
+The Order Service is a backend service of Northwind Labs, a fictional company. It creates, updates, and tracks customer orders. It is owned by the Platform Engineering team and has a monthly availability target of 99.9 percent.
+
+2. Technology Stack
+The service is written in Python 3.12 using FastAPI. PostgreSQL 16 is the primary database, Redis 7 handles caching, and Apache Kafka carries order events. It runs on Kubernetes in the Mumbai region, with a disaster recovery site in Hyderabad.
+
+3. Architecture
+Client requests pass through an API gateway to the Order Service. The service validates the request, writes the order to PostgreSQL, and publishes an event to the orders.created Kafka topic. Payment, inventory, and notification services consume this topic. Product prices are cached in Redis for 10 minutes.
+
+4. API Endpoints
+POST /v1/orders creates an order and requires an Idempotency-Key header.
+GET /v1/orders/{id} returns order details.
+PATCH /v1/orders/{id} updates the shipping address before dispatch.
+DELETE /v1/orders/{id} cancels an order within 30 minutes of creation.
+
+5. Authentication and Limits
+All requests require an OAuth 2.0 bearer token that expires after 60 minutes. The rate limit is 100 requests per minute per client. Requests over the limit receive HTTP 429 with a Retry-After header.
+
+6. Data Model
+The orders table stores id, customer_id, status, total_amount, currency, and created_at. The order_items table stores product_id, quantity, and unit_price. Order status moves through PENDING, PAID, SHIPPED, DELIVERED, or CANCELLED.
+
+7. Configuration
+Settings are read from environment variables. DB_POOL_SIZE defaults to 20 per pod, with a database limit of 200 connections. REQUEST_TIMEOUT_MS defaults to 2000. Secrets are stored in a secrets manager and rotated every 90 days.
+
+8. Deployment
+Changes need two code review approvals and passing tests with at least 80 percent coverage. Releases use a canary rollout that sends 10 percent of traffic to the new version for 30 minutes. Rollback is performed with the command make rollback VERSION=<tag>. Deployments are frozen on Fridays after 3:00 PM.
+
+9. Monitoring
+Metrics are collected with Prometheus and displayed in Grafana. Alerts fire when the error rate exceeds 2 percent, p95 latency exceeds 800 ms, or connection pool usage exceeds 80 percent. Logs are retained for 30 days.
+
+10. Backup and Recovery
+The database is backed up daily and write-ahead logs are archived every 5 minutes. The recovery point objective is 5 minutes and the recovery time objective is 1 hour.
+
+11. Support
+Report issues in the #order-service channel. Urgent problems go to the on-call engineer through PagerDuty, who must acknowledge within 10 minutes.

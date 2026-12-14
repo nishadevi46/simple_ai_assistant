@@ -1,0 +1,34 @@
+NORTHWIND LABS - TRAVEL AND EXPENSE POLICY (Demo Document)
+
+1. Scope
+This policy covers business travel and expense claims for employees of Northwind Labs, a fictional company. Expenses must be reasonable, necessary for work, and supported by receipts.
+
+2. Travel Approval
+Domestic trips need manager approval at least 7 days in advance. International trips need department head and finance approval at least 21 days in advance. Emergency travel may be approved by email and recorded in the portal within 3 days.
+
+3. Booking
+Flights and hotels are booked through the company travel desk. Economy class applies to all domestic flights. Business class is allowed only on international flights longer than 8 hours, for directors and above. Train travel is reimbursed up to AC 2-tier fare.
+
+4. Hotel Limits
+The nightly limit is INR 6,000 in metro cities and INR 4,000 in other Indian cities. The international limit is USD 180 per night. Employees staying with friends or family may claim INR 1,000 per night without receipts.
+
+5. Daily Meal Allowance
+The domestic meal allowance is INR 1,200 per day. The international allowance is USD 60 per day. Meals provided by the hotel or a client are deducted at 25 percent per meal. Alcohol is not reimbursable except during approved client entertainment.
+
+6. Local Transport
+App-based taxis and public transport are reimbursable. Personal car use is paid at INR 12 per kilometre, and two-wheeler use at INR 5 per kilometre. Traffic fines are never reimbursed.
+
+7. Other Expenses
+Mobile and internet costs are reimbursed up to INR 1,500 per month for eligible roles. Client entertainment above INR 10,000 requires prior approval from the department head. Personal shopping, minibar charges, and in-room movies are not reimbursable.
+
+8. Claim Submission
+Claims must be submitted in the expense portal within 15 days of the trip end date. Receipts are mandatory for any expense above INR 500. Claims filed after 60 days are rejected.
+
+9. Approval and Payment
+Managers review claims within 5 working days. Finance verifies them and pays approved amounts within 10 working days of manager approval. Rejected claims may be resubmitted once with a written explanation.
+
+10. Travel Advance
+An advance of up to 80 percent of estimated costs may be requested 5 days before travel. It must be settled within 15 days of return. Unsettled advances are deducted from salary.
+
+11. Safety and Compliance
+Employees travelling internationally receive travel insurance with medical cover of USD 100,000. False or duplicate claims lead to disciplinary action, including termination. Questions should be sent to finance@northwindlabs.example.

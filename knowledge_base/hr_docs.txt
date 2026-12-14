@@ -1,0 +1,34 @@
+NORTHWIND LABS - HR HANDBOOK (Demo Document)
+
+1. Purpose
+This handbook summarizes general HR policies for employees of Northwind Labs, a fictional software company. It applies to all full-time employees and interns. Detailed rules on leave, medical benefits, and travel are covered in separate policy documents.
+
+2. Working Hours
+The standard work week is 40 hours, Monday to Friday. Core collaboration hours are 11:00 AM to 4:00 PM IST. Employees may choose their start time between 8:00 AM and 11:00 AM. Attendance is recorded through the HR portal.
+
+3. Hybrid Work
+Employees work from the office at least 3 days per week. Tuesday and Thursday are mandatory anchor days. Fully remote arrangements need approval from the department head and are reviewed every 6 months. A one-time home office allowance of INR 15,000 is provided after probation.
+
+4. Payroll
+Salaries are credited on the last working day of each month. Payslips are available in the HR portal. Payroll queries must be raised within 30 days of the payslip date. Changes to bank details submitted after the 20th take effect the following month.
+
+5. Performance Reviews
+Performance is reviewed twice a year, in April and October. Employees set 3 to 5 goals at the start of each cycle. Ratings range from 1 (needs improvement) to 5 (outstanding). Salary revisions are decided in April and take effect from 1 April. Employees rated below 2.5 are placed on a 60-day performance improvement plan.
+
+6. Learning and Development
+Each employee has an annual learning budget of INR 30,000 for courses, certifications, books, and conferences. Unused budget does not carry forward. Certifications costing more than INR 20,000 require a commitment to stay 12 months.
+
+7. Code of Conduct
+Employees must treat colleagues with respect and protect confidential information. Gifts from vendors worth more than INR 2,000 must be declined or declared to HR. Outside employment requires written approval.
+
+8. Prevention of Harassment
+Northwind Labs has zero tolerance for harassment. Complaints may be sent to the Internal Committee at ic@northwindlabs.example. Complaints are acknowledged within 3 working days and inquiries are completed within 90 days. Retaliation against a complainant is prohibited.
+
+9. Grievance Redressal
+Employees should first discuss concerns with their manager. If unresolved within 7 working days, the matter may be escalated to the HR Business Partner, and then to the Head of People. The target resolution time is 21 working days.
+
+10. Separation
+The notice period is 30 days during probation and 60 days after confirmation. Company assets must be returned on or before the last working day. Full and final settlement is processed within 45 days. An exit interview is conducted during the final week.
+
+11. Policy Updates
+This handbook is reviewed every January by the People team. Changes are announced by email at least 15 days before taking effect. Questions can be sent to hr@northwindlabs.example.

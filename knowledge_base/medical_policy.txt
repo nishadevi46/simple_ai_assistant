@@ -1,0 +1,34 @@
+NORTHWIND LABS - MEDICAL BENEFITS POLICY (Demo Document)
+
+1. Overview
+Northwind Labs, a fictional company, provides health benefits to full-time employees from their date of joining. Interns are covered only under the accident insurance described in section 7.
+
+2. Group Health Insurance
+The base sum insured is INR 500,000 per family per year. Coverage includes the employee, spouse, and up to two dependent children. The company pays the full premium for this base cover. The policy year runs from 1 April to 31 March.
+
+3. Parental Coverage
+Parents or parents-in-law may be added through a voluntary plan with a sum insured of INR 300,000. The company pays 50 percent of the premium and the employee pays the rest through monthly salary deductions. Enrollment is allowed within 30 days of joining or during the April renewal window.
+
+4. What Is Covered
+Covered expenses include hospitalization of 24 hours or more, listed day-care procedures, pre-hospitalization costs for 30 days, and post-hospitalization costs for 60 days. Pre-existing conditions are covered from day one. Maternity expenses are covered up to INR 75,000 for normal delivery and INR 100,000 for caesarean delivery.
+
+5. Limits and Exclusions
+Room rent is capped at INR 7,500 per day. ICU charges are capped at INR 15,000 per day. Cosmetic surgery, experimental treatments, and self-inflicted injuries are not covered. Dental and vision costs are excluded from insurance and claimed under the wellness allowance.
+
+6. Claims
+Cashless treatment is available at network hospitals. Planned admissions must be notified 48 hours in advance, and emergencies within 24 hours. For reimbursement claims, submit bills, discharge summary, and prescriptions within 30 days of discharge. Approved claims are paid within 15 working days.
+
+7. Accident and Life Cover
+Personal accident insurance provides up to INR 1,000,000. Term life insurance equals three times annual basic salary. Nominees must be updated in the HR portal.
+
+8. Wellness Allowance
+Each employee may claim up to INR 12,000 per financial year for gym memberships, dental care, eyeglasses, and fitness programs. Claims require receipts and are paid with monthly salary.
+
+9. Annual Health Check-up
+A free health check-up is offered once a year to employees. Spouses may join at a discounted rate of INR 1,500.
+
+10. Mental Health Support
+Employees and their families receive 8 free confidential counselling sessions per year through the Employee Assistance Programme, available 24 hours a day.
+
+11. Exit
+Health insurance ends on the last working day. Employees may convert to an individual policy by applying at least 45 days before the policy renewal date. Questions should be sent to benefits@northwindlabs.example.

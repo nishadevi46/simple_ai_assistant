@@ -1,0 +1,46 @@
+NORTHWIND LABS - ROOT CAUSE ANALYSIS (Demo Document)
+
+Incident ID: INC-2026-0147
+Title: Checkout API outage caused by database connection pool exhaustion
+Severity: SEV-1
+Date: 18 November 2026
+Owner: Platform Engineering
+Status: Closed
+
+1. Summary
+On 18 November 2026, the Checkout API of Northwind Labs, a fictional company, returned HTTP 503 errors for 47 minutes, from 14:05 to 14:52 IST. About 38 percent of checkout requests failed, affecting roughly 12,400 customers. No data was lost and no payment was charged twice.
+
+2. Timeline
+13:50 - Release v4.8.0 of the order service deployed to production.
+14:05 - Error rate crossed 5 percent.
+14:09 - PagerDuty alerted the on-call engineer, Priya.
+14:18 - Incident declared SEV-1 and a response channel opened.
+14:25 - Database restart attempted; errors returned within 3 minutes.
+14:41 - Release v4.8.0 identified as the trigger.
+14:46 - Rollback to v4.7.3 started.
+14:52 - Error rate returned to normal.
+
+3. Root Cause
+Release v4.8.0 added a discount lookup that opened a new database connection for each request and did not close it when the lookup timed out. Under peak traffic, leaked connections filled the PostgreSQL pool limit of 200 within 15 minutes. New requests waited for a connection, exceeded the 2-second timeout, and failed.
+
+4. Contributing Factors
+Load testing used only 20 percent of peak traffic, so the leak did not appear. No alert existed for connection pool usage. The standard 30-minute canary stage was skipped for this release. Code review did not check resource cleanup. The initial database restart delayed diagnosis.
+
+5. Detection and Response
+Detection took 4 minutes after errors crossed the threshold. Diagnosis took 32 minutes after the alert, mainly because dashboards did not link deployments to error spikes. Rollback took 6 minutes.
+
+6. Impact
+Estimated lost revenue was INR 1,850,000. Customer support received 214 tickets. The monthly availability target of 99.9 percent was missed, with November availability at 99.87 percent.
+
+7. What Went Well
+The rollback pipeline worked on the first attempt. Support published a status page update within 20 minutes of the incident declaration.
+
+8. Corrective Actions
+a. Fix the connection leak using a context manager. Owner: Arjun. Done on 20 November.
+b. Alert when pool usage exceeds 80 percent. Owner: Meera. Done on 24 November.
+c. Run load tests at 120 percent of peak traffic. Owner: Rahul. Due 15 December.
+d. Add deployment markers to dashboards. Owner: Sana. Due 22 December.
+e. Add resource cleanup to the code review checklist. Owner: Vikram. Done on 27 November.
+
+9. Lessons Learned
+Check recent deployments before restarting infrastructure. Load tests must reflect real peak traffic. This review follows a blameless format and focuses on system improvements.

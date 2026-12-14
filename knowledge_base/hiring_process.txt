@@ -1,0 +1,38 @@
+NORTHWIND LABS - HIRING PROCESS (Demo Document)
+
+1. Overview
+This document describes the hiring process at Northwind Labs, a fictional software company. It applies to all full-time and internship roles. The average time from application to offer is 25 business days.
+
+2. Job Requisition
+A hiring manager raises a job requisition in the HR portal. It must include the role title, level, salary band, location, and business justification. The department head and the finance team approve it within 5 business days. No role may be advertised without an approved requisition.
+
+3. Job Posting and Sourcing
+Approved roles are posted on the company careers page, LinkedIn, and selected job boards for at least 10 calendar days. Internal employees may apply during the first 5 days and receive priority review. Employee referrals are encouraged. A referral bonus of INR 40,000 is paid after the new hire completes 90 days.
+
+4. Application Screening
+Recruiters review applications within 3 business days of receipt. Candidates are assessed against the must-have skills listed in the job description. Shortlisted candidates receive an email invitation to a screening call.
+
+5. Interview Stages
+Stage 1: Recruiter Screen (30 minutes). Covers background, motivation, notice period, and salary expectations.
+Stage 2: Skills Assessment (90 minutes). Technical roles complete a coding exercise; other roles complete a case study. The passing score is 70 percent.
+Stage 3: Technical or Functional Interview (60 minutes). Conducted by two team members.
+Stage 4: Hiring Manager Interview (45 minutes). Focuses on problem solving and role fit.
+Stage 5: Culture Interview (30 minutes). Conducted by someone outside the hiring team.
+
+6. Evaluation
+Each interviewer submits a scorecard within 24 hours, rating candidates from 1 to 5. A candidate needs an average of 3.5 or higher to proceed to an offer. The hiring panel meets to discuss results and record the final decision.
+
+7. Background Verification
+Selected candidates consent to verification of identity, education, and previous employment. Two professional references are required. Verification usually takes 7 business days.
+
+8. Offer and Acceptance
+HR sends a written offer within 2 business days of the final decision. Candidates have 5 business days to accept. Salary negotiations are handled by the recruiter and must remain within the approved band. Exceptions require finance approval.
+
+9. Onboarding
+New hires receive a laptop and system access on their first day. Each is assigned an onboarding buddy for 30 days. The probation period is 6 months, with reviews at month 3 and month 6.
+
+10. Candidate Experience and Fairness
+All candidates receive a status update within 7 business days of each stage. Rejected candidates may reapply after 6 months. Northwind Labs is an equal opportunity employer and does not discriminate on the basis of gender, religion, caste, age, disability, or sexual orientation. Candidates needing accommodations may request them at any stage.
+
+11. Data Retention
+Applications from unsuccessful candidates are stored for 12 months and then deleted, unless the candidate asks for earlier removal.

@@ -2,6 +2,7 @@ from datetime import datetime
 import requests
 import json
 from Utilities.utility import log
+from rag import search
 def get_current_time():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -10,6 +11,26 @@ def get_city_weather(city):
     response = requests.get(url, timeout=10)
     response.raise_for_status()
     return response.text
+
+def search_knowledge_base(query):
+    results = search(query, top_k=3)
+    log(f"Knowledge base search: {query}")
+    for r in results:
+        log(f"  {r['score']:.2f} - {r['source']} #{r['chunk_id']}")
+    blocks = []
+    for r in results:
+        sourceFilename = r['source']
+        chunkId = r['chunk_id']
+        chunkText = r['text']
+
+        header = f"[{sourceFilename} #{chunkId}]"
+        block = f"{header}\n{chunkText}"
+        blocks.append(block)
+
+    return "\n\n".join(blocks)
+
+
+
 TOOLS = [
     {
       "type":"function",
@@ -38,12 +59,30 @@ TOOLS = [
             "required":["city"]
         }
         }
+    },
+    {
+        "type":"function",
+        "function":{
+            "name":"search_knowledge_base",
+            "description":"searches amaz company database: leave, medical, hr, hiring, tech, incident reports and travel expense policies. use it for any q abt company policy. returns most relevant passages with their source",
+            "parameters":{
+                        "type":"object",
+                        "properties":{
+                            "query":{
+                                "type":"string",
+                                "description":"user question rewritten as short self contained search query"
+                            }
+                        },
+                        "required":["query"]
+                    }
+        },
     }
 ]
 
 FUNCTION_NAME_TO_FUNCTION_MAP = {
     "get_current_time":get_current_time,
-    "get_city_weather":get_city_weather
+    "get_city_weather":get_city_weather,
+    "search_knowledge_base":search_knowledge_base
 }
 
 def run_tool(tool_call):
