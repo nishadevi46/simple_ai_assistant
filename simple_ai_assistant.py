@@ -4,19 +4,16 @@ from tools import TOOLS, run_tool
 import os
 from Utilities.utility import log
 from types import SimpleNamespace
+from memory import list_chats, load_chat, save_chat
+
 
 load_dotenv()
 
 client = OpenAI(base_url=os.getenv("BASE_URL"), api_key=os.getenv("API_KEY"))
 
-messages = []
-
-MAX_STEPS = 5
-
-messages.append(
-    {
+SYSTEM_MESSAGE= {
         "role": "system",
-        "content": """
+        "content":( """
     "You are a helpful, humble assistant for Amaz employees.  Always respond in English."
     "Answer general questions (programming, science, advice) from your own knowledge."
     "Use get_current_time, get_city_weather and get_user_city only for the current time, the weather, or the user's city."
@@ -28,10 +25,23 @@ messages.append(
     "If the returned text does not contain the answer, say exactly:"
     "I could not find this in the knowledge base."
     "Keep answers under 100 words."
-    """,
+    """),
     }
-)
 
+messages = [SYSTEM_MESSAGE]
+chat_file_path = None
+
+MAX_STEPS = 5
+
+def show_chats(chats):
+    chat_number = 1
+    for chat in chats:
+        title = chat["title"]
+        count = chat["count"]
+        updated = chat["updated"]
+
+        print(f"{chat_number}. {title} - {count} messages (Last updated: {updated})")
+        chat_number += 1
 
 def stream_chat(history):
     stream = client.chat.completions.create(
@@ -110,12 +120,62 @@ def build_tool_calls_payload(tool_calls):
         payload.append(tool_call_dict)
     return payload
 
+existing_chats = list_chats()
+if existing_chats:
+    last_chat=existing_chats[0]
+    answer = input(f"continue your last chat \"{last_chat['title']}\"? (y/n): ")
+    if answer == "y":
+        data = load_chat(last_chat["path"])
+        if data is not None:
+            messages = [SYSTEM_MESSAGE]+data["messages"]
+            chat_file_path = last_chat["path"]
+            print(f"Resumed: {last_chat['title']} ({len(data['messages'])} messages)")
+
+
 
 while True:
 
     user_input = input("\nYou: ")
     if user_input.lower() in ["exit", "quit", "bye", "goodbye"]:
         break
+    command = user_input.strip().lower()
+    if command == "/new":
+        messages=[SYSTEM_MESSAGE]
+        chat_file_path=None
+        print("started a new chat. the old one is still saved")
+        continue
+
+    if command == "/chats":
+        chats = list_chats()
+        if chats:
+            show_chats(chats)
+        else:
+            print("no saved chats yet.")
+        continue
+
+    if command == "/resume":
+        chats = list_chats()
+        if not chats:
+            print("No chats to resume")
+            continue
+        show_chats(chats)
+        choice = input("Enter Chat number to resume (Press enter to cancel): ")
+        choice = choice.strip()
+        if not choice:
+            continue
+        if not choice.isdigit() or not (1<=int(choice)<=len(chats)):
+            print("Invalid choice")
+            continue
+        picked_chat = chats[int(choice)-1]
+        data = load_chat(picked_chat["path"])
+        if data is None:
+            print("that chat could not be loaded")
+            continue
+        messages = [SYSTEM_MESSAGE]+data["messages"]
+        chat_file_path = picked_chat["path"]
+        print(f"Resumed: {picked_chat['title']} ({len(data['messages'])} messages)")
+        continue
+
     messages.append({"role": "user", "content": user_input})
 
     for step in range(MAX_STEPS):
@@ -139,4 +199,11 @@ while True:
         fallback = "Sorry I could not finish this within the step limit"
         messages.append({"role": "assistant", "content": fallback})
         print("Assistant" + fallback)
+        chat_file_path = save_chat(chat_file_path, messages[1:])
         continue
+
+    messages.append({
+        "role": "assistant",
+        "content":full_response
+    })
+    chat_file_path = save_chat(chat_file_path, messages[1:])
